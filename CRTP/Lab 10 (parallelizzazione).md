@@ -71,4 +71,9 @@ Le clausole critical e atomic permettono di **definire azioni atomiche** in modo
 
 Tramite la clausola **schedule** è possibile selezionare una **strategia di scheduling** e di **dimensionamento** dei vari task.
 * **static \[chunk]** permette di dividere le iterazioni in blocchi di dimensione chunk, oppure N/P nel caso di omissione di chunk, dove N è il numero di iterazioni e P il numero di thread. L'esecuzione avviene in stile Round-Robin.
-* **dynamic**
+* **dynamic \[chunk]** permette di dividere il lavoro in porzioni di dimensioni chunk. Quando un thread termina, inizia nella prossima sezione disponibile.
+* **guided \[chunk]** permette di seguire il comportamento dynamic con porzioni di lavoro di dimensione che decresce esponenzialmente verso chunk.
+* **runtime** permette di definire a runtime il tipo di scheduling.
+
+![[Pasted image 20261201132010.png|438]]
+

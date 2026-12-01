@@ -64,3 +64,5 @@ Al contrario della clausola nowait, la clausola **barrier** impone l'**attesa di
 ### critical e atomic
 
 Le clausole critical e atomic permettono di **definire azioni atomiche** in modo da evitare eventuali race condition.
+* critical protegge un blocco di codice.
+* atomic protegge una sola operazione.

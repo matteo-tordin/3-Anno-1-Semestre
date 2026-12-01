@@ -21,3 +21,17 @@ L'uso della libreria all'interno del codice è del tipo
 ```
 
 In cui **omp** è necessario a identificare l'infrastruttura di OpenMP.
+
+### Omp parallel
+
+La direttiva basilare è `omp parallel`, che permette di parallelizzare un segmento di codice su un numero dato di threads:
+
+![[Pasted image 20261201124159.png|415]]
+
+Come notiamo dall'output, printf non è thread safe. 
+La risorsa di I/O è condivisa senza locking ed entrambi i thread scrivono contemporaneamente.
+
+Tra le possibili **clauses** assgnabili alla direttiva omp parallel troviamo
+
+![[Pasted image 20261201124524.png|329]]
+

@@ -102,3 +102,25 @@ Nel momento in cui l'esecuzione raggiunge un task, esso viene messo in coda per 
 
 Il costrutto **teams** è usato per **definire una serie di team**, in cui il **thread iniziale di ogni team esegue la sezione di codice** specificata.
 
+
+### Uso di task per unstructured parallelism
+
+La definizione esplicita dei task è utile per casi in cui la **quantità di lavoro non è nota a priori**.
+Ad esempio:
+* **Cicli while**: Ogni iterazione può generare un task, in modo che ogni iterazione venga gestita parallelamente dai processori.
+* **Funzioni ricorsive**: Ogni chiamata ricorsiva viene creata come task e parallelizzata.
+
+ATTENZIONE: il comportamento di default dei task è essere **tied**. Questo significa che vengono tutti eseguiti dallo stesso thread.
+Definire un task come **untied** gli permette di essere gestitito da un qualsiasi thread del team.
+
+![[Pasted image 20261201135038.png|431]]
+
+### Priorità dei task
+
+E' possibile assegnare ai task un valore di priorità.
+La coda dei task pronti per l'esecuzione viene creata tenendo conto del valore di priorità.
+
+### Sincronizzazione dei task
+
+Possiamo usare
+

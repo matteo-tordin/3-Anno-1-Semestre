@@ -91,3 +91,14 @@ Ogni sezione è dichiarata da una direttiva **section**.
 
 ![[Pasted image 20261201133317.png|430]]
 
+Quando l'esecuzione raggiunge la direttiva sections, assegna ad ogni processore disponibile una sezione da eseguire.
+
+### task
+
+La creazione di **task** permette di definire alcune attività da svolgere parallelamente.
+Nel momento in cui l'esecuzione raggiunge un task, esso viene messo in coda per l'esecuzione e verrà eseguito non appena si libererà un processore.
+
+### team
+
+Il costrutto **teams** è usato per **definire una serie di team**, in cui il **thread iniziale di ogni team esegue la sezione di codice** specificata.
+

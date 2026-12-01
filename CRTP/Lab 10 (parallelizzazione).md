@@ -50,3 +50,17 @@ Possiamo usare alcune clauses per gestire la cosa:
 * **firstprivate**: le variabili specificate in questa lista sono inizializzate al valore dell'oggetto prima di entrare nella sezione parallelizzata. Sono quindi **definite in entrata**.
 * **lastprivate**: le variabili specificate vengono aggiornate dal thread che esegue l'ultimo blocco (e quindi l'ultima iterazione). Sono quindi **definite in uscita**.
 
+### nowait
+
+Possiamo usare la clausola **nowait** per specificare di **non attendere tutti i thread prima di proseguire**.
+Appena è disponibile un thread per eseguire il codice successivo, si procede.
+
+Il comportamento di default è invece l'attesa.
+
+### barrier
+
+Al contrario della clausola nowait, la clausola **barrier** impone l'**attesa di tutti i thread**.
+
+### critical e atomic
+
+Le clausole critical e atomic permettono di **definire azioni atomiche** in modo da evitare eventuali race condition.

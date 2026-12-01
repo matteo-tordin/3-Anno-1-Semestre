@@ -84,3 +84,10 @@ Riassumendo:
 * Per **iterazioni di durata variabile** è conveniente usare **dynamic**, in modo da distribuire meglio il carico tra i thread.
 * Usare **chunk** o lo scheduling **guided** permette di avere un trade-off tra le due soluzioni.
 
+### sections
+
+La direttiva **sections** permette di **definire blocchi di codice** che possono essere eseguiti in parallelo.
+Ogni sezione è dichiarata da una direttiva **section**.
+
+![[Pasted image 20261201133317.png|430]]
+

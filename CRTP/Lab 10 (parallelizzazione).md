@@ -122,5 +122,10 @@ La coda dei task pronti per l'esecuzione viene creata tenendo conto del valore d
 
 ### Sincronizzazione dei task
 
-Possiamo usare
+Possiamo usare:
+* **taskwait** per eseguire una **shallow synchronization**. Si attendono solo i task figli generati all'interno del task, ma non eventuali task ricorsive.
+* **taskgroup** per forzare l'attesa di un blocco di task (**deep synchronization**), qualsiasi cosa succeda al suo interno.
 
+![[Pasted image 20261201135825.png|527]]
+
+![[Pasted image 20261201135840.png|536]]

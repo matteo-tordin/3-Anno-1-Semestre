@@ -22,7 +22,7 @@ L'uso della libreria all'interno del codice è del tipo
 
 In cui **omp** è necessario a identificare l'infrastruttura di OpenMP.
 
-### Omp parallel
+### omp parallel
 
 La direttiva basilare è `omp parallel`, che permette di parallelizzare un segmento di codice su un numero dato di threads:
 
@@ -34,4 +34,19 @@ La risorsa di I/O è condivisa senza locking ed entrambi i thread scrivono conte
 Tra le possibili **clauses** assgnabili alla direttiva omp parallel troviamo
 
 ![[Pasted image 20261201124524.png|329]]
+
+### omp parallel for
+
+E' possibile usare la direttiva `omp parallel for` per parallelizzare un ciclo.
+Nella definizione di un ciclo for parallelizzato è possibile aggiungere una **condizione** per la parallelizzazione.
+E' anche possibile specificare se le variabili sono
+* **private**: i riferimenti sono agli oggetti locali. I valori sono indefiniti all'ingresso e all'uscita del blocco parallelizzato.
+* **shared**: i dati sono accessibili a tutti i thread nello stesso spazio di indirizzi. Devono essere protette in scrittura se c'è il rischio che vengano accedute da più thread contemporaneamente.
+
+![[Pasted image 20261201125351.png|410]]
+
+Abbiamo detto che le **variabili private** sono **indefinite in ingresso e in uscita** dalla regione parallelizzata.
+Possiamo usare alcune clauses per gestire la cosa:
+* **firstprivate**: le variabili specificate in questa lista sono inizializzate al valore dell'oggetto prima di entrare nella sezione parallelizzata. Sono quindi **definite in entrata**.
+* **lastprivate**: le variabili specificate vengono aggiornate dal thread che esegue l'ultimo blocco (e quindi l'ultima iterazione). Sono quindi **definite in uscita**.
 

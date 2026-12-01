@@ -70,10 +70,17 @@ Le clausole critical e atomic permettono di **definire azioni atomiche** in modo
 ### schedule
 
 Tramite la clausola **schedule** è possibile selezionare una **strategia di scheduling** e di **dimensionamento** dei vari task.
-* **static \[chunk]** permette di dividere le iterazioni in blocchi di dimensione chunk, oppure N/P nel caso di omissione di chunk, dove N è il numero di iterazioni e P il numero di thread. L'esecuzione avviene in stile Round-Robin.
-* **dynamic \[chunk]** permette di dividere il lavoro in porzioni di dimensioni chunk. Quando un thread termina, inizia nella prossima sezione disponibile.
-* **guided \[chunk]** permette di seguire il comportamento dynamic con porzioni di lavoro di dimensione che decresce esponenzialmente verso chunk.
+* **static \[, chunk]** permette di dividere le iterazioni in blocchi di dimensione chunk, oppure N/P nel caso di omissione di chunk, dove N è il numero di iterazioni e P il numero di thread. L'esecuzione avviene in stile Round-Robin.
+* **dynamic \[, chunk]** permette di dividere il lavoro in porzioni di dimensioni chunk, oppure 1 nel caso di omissione di chunk. Quando un thread termina, inizia nella prossima sezione disponibile.
+* **guided \[, chunk]** permette di seguire il comportamento dynamic con porzioni di lavoro di dimensione che decresce esponenzialmente verso chunk.
 * **runtime** permette di definire a runtime il tipo di scheduling.
 
 ![[Pasted image 20261201132010.png|438]]
+
+ATTENZIONE: l'uso di dynamic può portare ad un overhead eccessivo per i context switch molto frequenti.
+
+Riassumendo:
+* Per **iterazioni di durata costante** (o quasi) è conveniente usare **static**, in modo da ridurre l'overhead.
+* Per **iterazioni di durata variabile** è conveniente usare **dynamic**, in modo da distribuire meglio il carico tra i thread.
+* Usare **chunk** o lo scheduling **guided** permette di avere un trade-off tra le due soluzioni.
 

@@ -5,4 +5,12 @@
 Open Multi-Processing.
 Si tratta di una API che supporta la programmazione multiprocessore, con memoria condivisa e multi piattaforma in C, C++ e Fortran.
 
-La libreria è pensata principalmente per l'eecuzione parallela di task indipendenti.
+La libreria è pensata principalmente per l'esecuzione parallela di task indipendenti.
+
+Nella sintassi C e C++, la libreria OpenMP usa \#pragma.
+Dunque, si tratta di una libreria da aggiungere alla compilazione.
+
+```
+$ gcc -fopenmp hello.c -o hello 
+```
+

@@ -69,4 +69,6 @@ Le clausole critical e atomic permettono di **definire azioni atomiche** in modo
 
 ### schedule
 
-Tramite la clausola **schedule** è possibile selezionare una **strategia di scheduling
+Tramite la clausola **schedule** è possibile selezionare una **strategia di scheduling** e di **dimensionamento** dei vari task.
+* **static \[chunk]** permette di dividere le iterazioni in blocchi di dimensione chunk, oppure N/P nel caso di omissione di chunk, dove N è il numero di iterazioni e P il numero di thread. L'esecuzione avviene in stile Round-Robin.
+* **dynamic**

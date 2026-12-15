@@ -50,3 +50,8 @@ Lo scheduler si limita ad eseguire una dequeue dalla coda attiva.
 ### CFS 
 
 In uso dalla versione 2.6.23 alla 6.5.
+Si basa sul concetto di fairness nel senso che cerca di mantenere bilanciato il tempo di esecuzione.
+I processi vengono mantenuti in un red-black tree ordinato per vruntime (tempo di esecuzione nel processore aggiustato per valore nice).
+Quando necessario, lo scheduler sceglie il nodo più a sinistra dell'albero (nodo con vruntime minore).
+
+![[Pasted image 20261215131021.png|366]]

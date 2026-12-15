@@ -124,3 +124,6 @@ Una suite di test per le funzioni real time di Linux.
 
 *Vedi slide da 25 a 31.*
 
+## Tuning del BIOS
+
+MI SONO ROTTO IL CAZZO NON SO SE VERRA' MAI FINITO, VEDI SLIDE.

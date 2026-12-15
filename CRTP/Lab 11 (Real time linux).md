@@ -118,3 +118,9 @@ Tra le possibili opzioni troviamo
 
 *Vedi slide 22.*
 
+## rt-test
+
+Una suite di test per le funzioni real time di Linux.
+
+*Vedi slide da 25 a 31.*
+

@@ -126,4 +126,4 @@ Una suite di test per le funzioni real time di Linux.
 
 ## Tuning del BIOS
 
-MI SONO ROTTO IL CAZZO NON SO SE VERRA' MAI FINITO, VEDI SLIDE.
+*Non ho più voglia, dubito verrà mai finito.*
